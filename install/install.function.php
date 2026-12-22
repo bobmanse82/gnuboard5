@@ -81,7 +81,7 @@ if( ! function_exists('install_db_error') ){
         }
 
         if (function_exists('mysql_error')) {
-            return $link ? mysql_errno($link).' : '.mysql_error($link) : mysql_errno().' : '.mysql_error();
+            return $link ? call_user_func('mysql_errno', $link).' : '.call_user_func('mysql_error', $link) : call_user_func('mysql_errno').' : '.call_user_func('mysql_error');
         }
 
         return '';
@@ -94,7 +94,7 @@ if( ! function_exists('install_db_query') ){
             return @mysqli_query($link, $sql);
         }
 
-        return @mysql_query($sql, $link);
+        return @call_user_func('mysql_query', $sql, $link);
     }
 }
 
@@ -108,7 +108,7 @@ if( ! function_exists('install_db_fetch_row') ){
             return mysqli_fetch_row($result);
         }
 
-        return mysql_fetch_row($result);
+        return call_user_func('mysql_fetch_row', $result);
     }
 }
 
@@ -122,7 +122,7 @@ if( ! function_exists('install_db_num_rows') ){
             return mysqli_num_rows($result);
         }
 
-        return mysql_num_rows($result);
+        return call_user_func('mysql_num_rows', $result);
     }
 }
 
@@ -158,14 +158,14 @@ if( ! function_exists('install_db_connect') ){
             return $result;
         }
 
-        $link = @mysql_connect($host, $user, $pass);
+        $link = @call_user_func('mysql_connect', $host, $user, $pass);
         if (!$link) {
             $result['error'] = install_db_error();
             $result['message'] = 'MySQL Host, User, Password 정보를 확인해 주십시오.';
             return $result;
         }
 
-        if (!@mysql_select_db($db, $link)) {
+        if (!@call_user_func('mysql_select_db', $db, $link)) {
             $result['link'] = $link;
             $result['error'] = install_db_error($link);
             $result['message'] = 'MySQL DB 정보를 확인해 주십시오.';
@@ -189,7 +189,7 @@ if( ! function_exists('install_sql_escape') ){
             return mysqli_real_escape_string($link, $str);
         }
 
-        return mysql_real_escape_string($str, $link);
+        return call_user_func('mysql_real_escape_string', $str, $link);
     }
 }
 

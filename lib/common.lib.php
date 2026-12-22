@@ -2033,7 +2033,7 @@ function sql_connect($host, $user, $pass, $db=G5_MYSQL_DB)
         if (!function_exists('mysql_connect')) {
             die('MySQL이 설치되지 않아 mysql_connect 함수를 사용할 수 없습니다.');
         }
-        $link = mysql_connect($host, $user, $pass) or die('MySQL Host, User, Password 정보에 오류가 있습니다.');
+        $link = call_user_func('mysql_connect', $host, $user, $pass) or die('MySQL Host, User, Password 정보에 오류가 있습니다.');
     }
 
     return $link;
@@ -2048,7 +2048,7 @@ function sql_select_db($db, $connect)
     if(function_exists('mysqli_select_db') && G5_MYSQLI_USE)
         return @mysqli_select_db($connect, $db);
     else
-        return @mysql_select_db($db, $connect);
+        return @call_user_func('mysql_select_db', $db, $connect);
 }
 
 
@@ -2062,7 +2062,7 @@ function sql_set_charset($charset, $link=null)
     if(function_exists('mysqli_set_charset') && G5_MYSQLI_USE)
         mysqli_set_charset($link, $charset);
     else
-        mysql_query(" set names {$charset} ", $link);
+        call_user_func('mysql_query', " set names {$charset} ", $link);
 }
 
 function sql_data_seek($result, $offset=0)
@@ -2073,7 +2073,7 @@ function sql_data_seek($result, $offset=0)
     if(function_exists('mysqli_set_charset') && G5_MYSQLI_USE)
         mysqli_data_seek($result, $offset);
     else
-        mysql_data_seek($result, $offset);
+        call_user_func('mysql_data_seek', $result, $offset);
 }
 
 // mysqli_query 와 mysqli_error 를 한꺼번에 처리
@@ -2127,10 +2127,10 @@ function sql_query($sql, $error=G5_DISPLAY_SQL_ERROR, $link=null)
         }
     } else {
         if ($error) {
-            $result = @mysql_query($sql, $link);
+            $result = @call_user_func('mysql_query', $sql, $link);
             if (!$result) {
-                $err_no   = mysql_errno();
-                $err_msg  = mysql_error();
+                $err_no   = call_user_func('mysql_errno');
+                $err_msg  = call_user_func('mysql_error');
                 $err_file = isset($_SERVER['SCRIPT_NAME']) ? $_SERVER['SCRIPT_NAME'] : '';
 
                 @error_log("[g5 sql_query] {$err_no}: {$err_msg} | SQL: {$sql} | file: {$err_file}");
@@ -2143,7 +2143,7 @@ function sql_query($sql, $error=G5_DISPLAY_SQL_ERROR, $link=null)
                 die('데이터베이스 처리 중 오류가 발생했습니다.');
             }
         } else {
-            $result = @mysql_query($sql, $link);
+            $result = @call_user_func('mysql_query', $sql, $link);
         }
     }
 
@@ -2159,8 +2159,8 @@ function sql_query($sql, $error=G5_DISPLAY_SQL_ERROR, $link=null)
             );
         } else {
             $error = array(
-                'error_code' => mysql_errno($link),
-                'error_message' => mysql_error($link),
+                'error_code' => call_user_func('mysql_errno', $link),
+                'error_message' => call_user_func('mysql_error', $link),
             );
         }
 
@@ -2242,7 +2242,7 @@ function sql_fetch_array($result)
             $row = null;
         }
     else
-        $row = @mysql_fetch_assoc($result);
+        $row = @call_user_func('mysql_fetch_assoc', $result);
 
     return $row;
 }
@@ -2259,7 +2259,7 @@ function sql_free_result($result)
     if(function_exists('mysqli_free_result') && G5_MYSQLI_USE)
         return mysqli_free_result($result);
     else
-        return mysql_free_result($result);
+        return call_user_func('mysql_free_result', $result);
 }
 
 
@@ -2294,7 +2294,7 @@ function sql_insert_id($link=null)
     if(function_exists('mysqli_insert_id') && G5_MYSQLI_USE)
         return mysqli_insert_id($link);
     else
-        return mysql_insert_id($link);
+        return call_user_func('mysql_insert_id', $link);
 }
 
 
@@ -2304,7 +2304,7 @@ function sql_num_rows($result)
     if(function_exists('mysqli_num_rows') && G5_MYSQLI_USE)
         return mysqli_num_rows($result);
     else
-        return mysql_num_rows($result);
+        return call_user_func('mysql_num_rows', $result);
 }
 
 
@@ -2326,9 +2326,9 @@ function sql_field_names($table, $link=null)
         }
     } else {
         $i = 0;
-        $cnt = mysql_num_fields($result);
+        $cnt = call_user_func('mysql_num_fields', $result);
         while($i < $cnt) {
-            $field = mysql_fetch_field($result, $i);
+            $field = call_user_func('mysql_fetch_field', $result, $i);
             $columns[] = $field->name;
             $i++;
         }
@@ -2348,7 +2348,7 @@ function sql_error_info($link=null)
     if(function_exists('mysqli_error') && G5_MYSQLI_USE) {
         return mysqli_errno($link) . ' : ' . mysqli_error($link);
     } else {
-        return mysql_errno($link) . ' : ' . mysql_error($link);
+        return call_user_func('mysql_errno', $link) . ' : ' . call_user_func('mysql_error', $link);
     }
 }
 
@@ -3261,7 +3261,7 @@ function sql_real_escape_string($str, $link=null)
         return mysqli_real_escape_string($link, $str);
     }
 
-    return mysql_real_escape_string($str, $link);
+    return call_user_func('mysql_real_escape_string', $str, $link);
 }
 
 function escape_trim($field)
@@ -5128,7 +5128,7 @@ function get_sql_affected_rows($link=null)
     if (function_exists('mysqli_affected_rows') && G5_MYSQLI_USE) {
         return @mysqli_affected_rows($link);
     } else {
-        return @mysql_affected_rows($link);
+        return @call_user_func('mysql_affected_rows', $link);
     }
 }
 

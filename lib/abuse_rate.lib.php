@@ -39,11 +39,11 @@ function g5_abuse_rate_connection()
                 $link = false;
             }
         } else {
-            $link = @mysql_connect($host, G5_MYSQL_USER, G5_MYSQL_PASSWORD, true);
-            if (!$link) g5_abuse_rate_connect_errno(mysql_errno());
-            if ($link && !@mysql_select_db(G5_MYSQL_DB, $link)) {
-                g5_abuse_rate_connect_errno(mysql_errno($link));
-                mysql_close($link);
+            $link = @call_user_func('mysql_connect', $host, G5_MYSQL_USER, G5_MYSQL_PASSWORD, true);
+            if (!$link) g5_abuse_rate_connect_errno(call_user_func('mysql_errno'));
+            if ($link && !@call_user_func('mysql_select_db', G5_MYSQL_DB, $link)) {
+                g5_abuse_rate_connect_errno(call_user_func('mysql_errno', $link));
+                call_user_func('mysql_close', $link);
                 $link = false;
             }
         }
@@ -57,7 +57,7 @@ function g5_abuse_rate_connection()
         if (!g5_abuse_rate_query($connection, 'SET SESSION innodb_lock_wait_timeout = 2, SESSION lock_wait_timeout = 2')) {
             g5_abuse_rate_query($connection, 'SET SESSION innodb_lock_wait_timeout = 2');
         }
-        if (!$mysqli) mysql_set_charset('utf8', $link);
+        if (!$mysqli) call_user_func('mysql_set_charset', 'utf8', $link);
     }
     return $connection;
 }
@@ -65,7 +65,7 @@ function g5_abuse_rate_connection()
 function g5_abuse_rate_query($connection, $sql)
 {
     try {
-        return $connection['mysqli'] ? @mysqli_query($connection['link'], $sql) : @mysql_query($sql, $connection['link']);
+        return $connection['mysqli'] ? @mysqli_query($connection['link'], $sql) : @call_user_func('mysql_query', $sql, $connection['link']);
     } catch (Exception $e) {
         return false;
     }
@@ -73,12 +73,12 @@ function g5_abuse_rate_query($connection, $sql)
 
 function g5_abuse_rate_row($connection, $result)
 {
-    return $connection['mysqli'] ? mysqli_fetch_assoc($result) : mysql_fetch_assoc($result);
+    return $connection['mysqli'] ? mysqli_fetch_assoc($result) : call_user_func('mysql_fetch_assoc', $result);
 }
 
 function g5_abuse_rate_errno($connection)
 {
-    return $connection['mysqli'] ? mysqli_errno($connection['link']) : mysql_errno($connection['link']);
+    return $connection['mysqli'] ? mysqli_errno($connection['link']) : call_user_func('mysql_errno', $connection['link']);
 }
 
 // 관리자 화면과 실제 처리에서 같은 필수 구조를 검증한다. DDL이나 시험용 쓰기는 하지 않는다.
@@ -261,7 +261,7 @@ function g5_abuse_rate_storage_messages($state)
 
 function g5_abuse_rate_affected_rows($connection)
 {
-    return $connection['mysqli'] ? mysqli_affected_rows($connection['link']) : mysql_affected_rows($connection['link']);
+    return $connection['mysqli'] ? mysqli_affected_rows($connection['link']) : call_user_func('mysql_affected_rows', $connection['link']);
 }
 
 // DB와 테이블마다 다른 이름 잠금을 쓴다. 이름은 64자를 넘지 않는다.
@@ -484,7 +484,7 @@ function g5_password_lost_compare_update($member_no, $expected, $replacement, $p
     $values = array($expected, $replacement);
     if ($password !== null) $values[] = $password;
     foreach ($values as $i=>$value) {
-        $values[$i] = $connection['mysqli'] ? mysqli_real_escape_string($connection['link'], $value) : mysql_real_escape_string($value, $connection['link']);
+        $values[$i] = $connection['mysqli'] ? mysqli_real_escape_string($connection['link'], $value) : call_user_func('mysql_real_escape_string', $value, $connection['link']);
     }
     $member_no = (int)$member_no;
     $set_password = $password === null ? '' : ", mb_password = '{$values[2]}'";

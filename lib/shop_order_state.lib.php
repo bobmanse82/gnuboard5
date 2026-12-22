@@ -33,7 +33,7 @@ function shop_order_state_lock($kind, $id)
         try { $link = @mysqli_connect($host, G5_MYSQL_USER, G5_MYSQL_PASSWORD, G5_MYSQL_DB); }
         catch (Exception $e) { $link = false; }
     } else {
-        $link = @mysql_connect($host, G5_MYSQL_USER, G5_MYSQL_PASSWORD, true);
+        $link = @call_user_func('mysql_connect', $host, G5_MYSQL_USER, G5_MYSQL_PASSWORD, true);
     }
     if (!$link) shop_order_access_fail();
     $lock = array('link'=>$link, 'mysqli'=>$mysqli);
@@ -48,8 +48,8 @@ function shop_order_state_lock($kind, $id)
         catch (Exception $e) { $result = false; }
         $row = $result ? mysqli_fetch_assoc($result) : false;
     } else {
-        $result = @mysql_query("SELECT GET_LOCK('$key', 3) AS acquired", $link);
-        $row = $result ? mysql_fetch_assoc($result) : false;
+        $result = @call_user_func('mysql_query', "SELECT GET_LOCK('$key', 3) AS acquired", $link);
+        $row = $result ? call_user_func('mysql_fetch_assoc', $result) : false;
     }
     if (!$row || (int)$row['acquired'] !== 1) {
         shop_order_state_unlock($kind, $id);
@@ -68,8 +68,8 @@ function shop_order_state_check_locks()
             catch (Exception $e) { $result = false; }
             $row = $result ? mysqli_fetch_assoc($result) : false;
         } else {
-            $result = @mysql_query($sql, $lock['link']);
-            $row = $result ? mysql_fetch_assoc($result) : false;
+            $result = @call_user_func('mysql_query', $sql, $lock['link']);
+            $row = $result ? call_user_func('mysql_fetch_assoc', $result) : false;
         }
         if (!$row || (int)$row['owned'] !== 1) shop_order_access_fail();
     }
@@ -84,7 +84,7 @@ function shop_order_state_unlock($kind, $id)
     unset($r['locks'][$key]);
     // 비영속 연결 종료 자체가 해당 연결의 잠금을 해제한다.
     if ($lock['mysqli']) mysqli_close($lock['link']);
-    else mysql_close($lock['link']);
+    else call_user_func('mysql_close', $lock['link']);
 }
 
 function shop_order_state_unlock_all()
@@ -92,7 +92,7 @@ function shop_order_state_unlock_all()
     $r =& shop_order_runtime();
     foreach ($r['locks'] as $lock) {
         if ($lock['mysqli']) mysqli_close($lock['link']);
-        else mysql_close($lock['link']);
+        else call_user_func('mysql_close', $lock['link']);
     }
     $r['locks'] = array();
 }
