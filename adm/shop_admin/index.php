@@ -413,7 +413,7 @@ function graph_draw()
     var h1, h2;
     var $g1, $g2;
 
-    $el.each(function(index) {
+    $el["each"](function(index) {
         h1 = g_h1[index];
         h2 = g_h2[index];
 

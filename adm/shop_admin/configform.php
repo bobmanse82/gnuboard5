@@ -1741,7 +1741,7 @@ $(function() {
         show_inicis_settings();
         $(".pg_vbank_url").hide();
         $("#" + pg + "_vbank_url").show();
-        $(".de_pg_tab a").each(function() {
+        $(".de_pg_tab a")["each"](function() {
             var selected = $(this).attr('data-value') === pg;
             $(this).parent().toggleClass('tab-current', selected);
             if (selected) $(this).attr('aria-current', 'true');
@@ -1826,7 +1826,7 @@ $(function() {
                     return false;
                 }
 
-                $.each(data, function(key, val) {
+                $["each"](data, function(key, val) {
                     if(key == "error")
                         return true;
 

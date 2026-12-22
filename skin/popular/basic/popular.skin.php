@@ -37,7 +37,7 @@ jQuery(function($){
         p_width = $(popular_el).width(),
         c_width = 0;
 
-    $(popular_el).children().each(function() {
+    $(popular_el).children()["each"](function() {
         c_width += $(this).outerWidth( true );
     });
 

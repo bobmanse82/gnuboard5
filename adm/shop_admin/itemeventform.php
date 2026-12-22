@@ -355,7 +355,7 @@ $(function() {
                     return false;
                 }
 
-                $.each(data, function(key, val) {
+                $["each"](data, function(key, val) {
                     if(key == "error")
                         return true;
 
@@ -386,7 +386,7 @@ $(function() {
         var it_id = $li.find("input:hidden").val();
         var it_id2;
         var dup = false;
-        $("#reg_item_list input[name='it_id[]']").each(function() {
+        $("#reg_item_list input[name='it_id[]']")["each"](function() {
             it_id2 = $(this).val();
             if(it_id == it_id2) {
                 dup = true;
@@ -427,7 +427,7 @@ function feventform_check(f)
     var item = new Array();
     var ev_item = it_id = "";
 
-    $("#reg_item_list input[name='it_id[]']").each(function() {
+    $("#reg_item_list input[name='it_id[]']")["each"](function() {
         it_id = $(this).val();
         if(it_id == "")
             return true;

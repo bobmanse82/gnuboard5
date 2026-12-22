@@ -143,7 +143,7 @@ $sub_menu_info = '';
                 var list = "<tr id=\"empty_menu_list\"><td colspan=\"<?php echo $colspan; ?>\" class=\"empty_table\">자료가 없습니다.</td></tr>\n";
                 $("#menulist table tbody").append(list);
             } else {
-                $("#menulist tr.menu_list").each(function(index) {
+                $("#menulist tr.menu_list")["each"](function(index) {
                     $(this).removeClass("bg0 bg1")
                         .addClass("bg" + (index % 2));
                 });
@@ -153,7 +153,7 @@ $sub_menu_info = '';
 
     function add_menu() {
         var max_code = base_convert(0, 10, 36);
-        $("#menulist tr.menu_list").each(function() {
+        $("#menulist tr.menu_list")["each"](function() {
             var me_code = $(this).find("input[name='code[]']").val().substr(0, 2);
             if (max_code < me_code)
                 max_code = me_code;

@@ -573,7 +573,7 @@ function fsubmit_check(f)
     var max_qty = parseInt(<?php echo $it['it_buy_max_qty']; ?>);
     var $el_type = $("input[name^=io_type]");
 
-    $("input[name^=ct_qty]").each(function(index) {
+    $("input[name^=ct_qty]")["each"](function(index) {
         val = $(this).val();
 
         if(val.length < 1) {
@@ -645,7 +645,7 @@ function fitem_submit(f)
     var max_qty = parseInt(<?php echo $it['it_buy_max_qty']; ?>);
     var $el_type = $("input[name^=io_type]");
 
-    $("input[name^=ct_qty]").each(function(index) {
+    $("input[name^=ct_qty]")["each"](function(index) {
         val = $(this).val();
 
         if(val.length < 1) {

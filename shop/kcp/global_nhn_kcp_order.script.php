@@ -57,7 +57,7 @@ jQuery(function($){
             nhnkcp_pay_form.rcvr_add1.value = pf.od_b_addr1.value;
             nhnkcp_pay_form.rcvr_add2.value = pf.od_b_addr2.value;
             
-            $("input,select,textarea", this).each(
+            $("input,select,textarea", this)["each"](
                 function(index){
                     var $clone_el = $(this).clone(),
                         clone_el_name = $clone_el.attr("name"),

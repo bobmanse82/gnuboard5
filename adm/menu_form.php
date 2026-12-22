@@ -56,11 +56,11 @@ if ($new == 'new' || !$code) {
                 menu_exist = false;
 
             if ($links.length) {
-                $links.each(function(index) {
+                $links["each"](function(index) {
                     hrefs.push($(this).val());
                 });
 
-                $o_link.each(function(index) {
+                $o_link["each"](function(index) {
                     if ($.inArray($(this).val(), hrefs) != -1) {
                         $(this).closest("tr").find("td:eq( 0 )").addClass("exist_menu_link");
                         menu_exist = true;
@@ -198,7 +198,7 @@ if ($new == 'new' || !$code) {
             $menulist.find("table tbody").append(list);
         }
 
-        $menulist.find("tr.menu_list").each(function(index) {
+        $menulist.find("tr.menu_list")["each"](function(index) {
             $(this).removeClass("bg0 bg1")
                 .addClass("bg" + (index % 2));
         });

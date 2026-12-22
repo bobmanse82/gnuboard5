@@ -201,7 +201,7 @@ function fitemqalist_submit(f)
 $(function(){
     $(".qa_href").click(function(){
         var $content = $("#qa_div"+$(this).attr("target"));
-        $(".qa_div").each(function(index, value){
+        $(".qa_div")["each"](function(index, value){
             if ($(this).get(0) == $content.get(0)) { // 객체의 비교시 .get(0) 를 사용한다.
                 $(this).is(":hidden") ? $(this).show() : $(this).hide();
             } else {

@@ -794,7 +794,7 @@ $(function(){
                     var opt1 = opt2 = opt3 = '';
                     var opt_val;
 
-                    $(".opt-cell").each(function() {
+                    $(".opt-cell")["each"](function() {
                         opt_val = $(this).text().split(" > ");
                         opt1 = opt_val[0];
                         opt2 = opt_val[1];
@@ -876,7 +876,7 @@ $(function(){
                         // 체크된 옵션이 있으면 체크된 것만 적용
                         if($el.length > 0) {
                             var $tr;
-                            $el.each(function() {
+                            $el["each"](function() {
                                 $tr = $(this).closest("tr");
 
                                 if($("#opt_com_price_chk").is(":checked"))
@@ -964,7 +964,7 @@ $(function(){
                     var arr_subj = new Array();
                     var subj, spl;
 
-                    $("input[name='spl_subject[]']").each(function() {
+                    $("input[name='spl_subject[]']")["each"](function() {
                         subj = $.trim($(this).val());
                         if(subj && $.inArray(subj, arr_subj) == -1)
                             arr_subj.push(subj);
@@ -972,7 +972,7 @@ $(function(){
 
                     for(i=0; i<arr_subj.length; i++) {
                         var arr_spl = new Array();
-                        $(".spl-subject-cell").each(function(index) {
+                        $(".spl-subject-cell")["each"](function(index) {
                             subj = $(this).text();
                             if(subj == arr_subj[i]) {
                                 spl = $(".spl-cell:eq("+index+")").text();
@@ -1021,7 +1021,7 @@ $(function(){
                         var $el_spl = $("input[name='spl[]']");
                         var $supply_table = $("#sit_option_addfrm");
 
-                        $el_subj.each(function(index) {
+                        $el_subj["each"](function(index) {
                             subj = $.trim($(this).val());
                             spl = $.trim($el_spl.eq(index).val());
 
@@ -1082,7 +1082,7 @@ $(function(){
                         // 체크된 옵션이 있으면 체크된 것만 적용
                         if($el.length > 0) {
                             var $tr;
-                            $el.each(function() {
+                            $el["each"](function() {
                                 $tr = $(this).closest("tr");
 
                                 if($("#spl_com_price_chk").is(":checked"))
@@ -1119,7 +1119,7 @@ $(function(){
                     var seq;
                     var th_label, td_label;
 
-                    $tr.each(function(index) {
+                    $tr["each"](function(index) {
                         seq = index + 1;
                         $(this).find("th label").attr("for", "spl_subject_"+seq).text("추가"+seq);
                         $(this).find("th input").attr("id", "spl_subject_"+seq);
@@ -1408,7 +1408,7 @@ $(function(){
                     var it_id = $li.find("input:hidden").val();
                     var it_id2;
                     var dup = false;
-                    $("#reg_relation input[name='re_it_id[]']").each(function() {
+                    $("#reg_relation input[name='re_it_id[]']")["each"](function() {
                         it_id2 = $(this).val();
                         if(it_id == it_id2) {
                             dup = true;
@@ -1527,7 +1527,7 @@ $(function(){
                     var ev_id = $li.find("input:hidden").val();
                     var ev_id2;
                     var dup = false;
-                    $("#reg_event_list input[name='ev_id[]']").each(function() {
+                    $("#reg_event_list input[name='ev_id[]']")["each"](function() {
                         ev_id2 = $(this).val();
                         if(ev_id == ev_id2) {
                             dup = true;
@@ -1726,7 +1726,7 @@ var f = document.fitemform;
 
 <?php if ($is_admin != 'super') { ?>
 // 전체적용은 최고관리자만 사용할 수 있으므로 위임 관리자 화면에서는 숨긴다(서버에서도 거부).
-$("input[name^='chk_all_']").each(function() {
+$("input[name^='chk_all_']")["each"](function() {
     $("label[for='" + this.id + "']").remove();
     $(this).remove();
 });
@@ -1828,7 +1828,7 @@ function fitemformcheck(f)
     var item = new Array();
     var re_item = it_id = "";
 
-    $("#reg_relation input[name='re_it_id[]']").each(function() {
+    $("#reg_relation input[name='re_it_id[]']")["each"](function() {
         it_id = $(this).val();
         if(it_id == "")
             return true;
@@ -1845,7 +1845,7 @@ function fitemformcheck(f)
     var evnt = new Array();
     var ev = ev_id = "";
 
-    $("#reg_event_list input[name='ev_id[]']").each(function() {
+    $("#reg_event_list input[name='ev_id[]']")["each"](function() {
         ev_id = $(this).val();
         if(ev_id == "")
             return true;

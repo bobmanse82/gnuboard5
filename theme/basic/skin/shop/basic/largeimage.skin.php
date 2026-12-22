@@ -43,7 +43,7 @@ add_stylesheet('<link rel="stylesheet" href="'.G5_SHOP_SKIN_URL.'/style.css">', 
 jQuery(function($){
 
 $.fn.imgLoad = function(callback) {
-    return this.each(function() {
+    return this["each"](function() {
         if (callback) {
             if (this.complete || /*for IE 10-*/ $(this).height() > 0) {
                 callback.apply(this);

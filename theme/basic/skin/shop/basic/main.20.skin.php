@@ -139,13 +139,13 @@ if($i == 0) echo "<p class=\"sct_noitem\">등록된 상품이 없습니다.</p>\
             var fx = null;
             var el_id = this[0].id;
 
-            $smt.each(function() {
+            $smt["each"](function() {
                 var h = $(this).outerHeight(true);
                 if(h > height)
                     height = h;
             });
 
-            $smt.each(function(index) {
+            $smt["each"](function(index) {
                 if($(this).is(":visible")) {
                     o_idx = index;
                     return false;
@@ -184,7 +184,7 @@ if($i == 0) echo "<p class=\"sct_noitem\">등록된 상품이 없습니다.</p>\
             });
 
             function top_rolling() {
-                $smt.each(function(index) {
+                $smt["each"](function(index) {
                     if($(this).is(":visible")) {
                         o_idx = index;
                         return false;

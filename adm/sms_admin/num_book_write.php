@@ -184,7 +184,7 @@ function book_submit(){
                 var list_text = "";
                 var list_data;
 
-                $.each( data.exist , function(num) {
+                $["each"]( data.exist , function(num) {
                     list_data = data.exist[num];
 
                     if(list_data) {

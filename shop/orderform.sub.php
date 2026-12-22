@@ -767,7 +767,7 @@ $(function() {
         var cp_dup = false;
         var cp_dup_idx;
         var $cp_dup_el;
-        $("input[name^=cp_id]").each(function(index) {
+        $("input[name^=cp_id]")["each"](function(index) {
             var id = $(this).val();
 
             if(id == cp_id) {
@@ -1065,7 +1065,7 @@ function calculate_total_price()
     var tot_mny = comm_tax_mny = comm_vat_mny = comm_free_mny = tax_mny = vat_mny = 0;
     var send_cost = parseInt($("input[name=od_send_cost]").val());
 
-    $it_prc.each(function(index) {
+    $it_prc["each"](function(index) {
         it_price = parseInt($(this).val());
         cp_price = parseInt($cp_prc.eq(index).val());
         sell_price += it_price;
@@ -1172,7 +1172,7 @@ function calculate_tax()
     var send_coupon = parseInt($("input[name=od_send_coupon]").val());
     var temp_point = 0;
 
-    $it_prc.each(function(index) {
+    $it_prc["each"](function(index) {
         it_price = parseInt($(this).val());
         cp_price = parseInt($cp_prc.eq(index).val());
         sell_price += it_price;

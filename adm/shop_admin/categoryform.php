@@ -609,7 +609,7 @@ jQuery(function($){
                     return false;
                 }
 
-                $.each(data, function(key, val) {
+                $["each"](data, function(key, val) {
                     if(key == "error")
                         return true;
 

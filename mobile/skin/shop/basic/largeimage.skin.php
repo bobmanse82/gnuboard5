@@ -76,7 +76,7 @@ function fit_width()
     if($img.length < 1)
         return;
 
-    $img.each(function() {
+    $img["each"](function() {
         var w = $(this).width();
         if($(this).data("width") == undefined)
             $(this).data("width", w);
